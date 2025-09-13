@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.order.mapper.Lottery3dOrderMapper">
+    
+    <resultMap type="Lottery3dOrder" id="Lottery3dOrderResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="userId"    />
+        <result property="stationId"    column="stationId"    />
+        <result property="periodId"    column="periodId"    />
+        <result property="totalBetCount"    column="totalBetCount"    />
+        <result property="totalMultiple"    column="totalMultiple"    />
+        <result property="totalAmount"    column="totalAmount"    />
+        <result property="status"    column="status"    />
+        <result property="winAmount"    column="winAmount"    />
+        <result property="payTime"    column="payTime"    />
+        <result property="ticketTime"    column="ticketTime"    />
+        <result property="drawTime"    column="drawTime"    />
+        <result property="createTime"    column="createTime"    />
+        <result property="updateTime"    column="updateTime"    />
+        <result property="userId"    column="user_id"    />
+    </resultMap>
+
+    <resultMap id="Lottery3dOrderLottery3dOrderSelectionResult" type="Lottery3dOrder" extends="Lottery3dOrderResult">
+        <collection property="lottery3dOrderSelectionList" ofType="Lottery3dOrderSelection" column="id" select="selectLottery3dOrderSelectionList" />
+    </resultMap>
+
+    <resultMap type="Lottery3dOrderSelection" id="Lottery3dOrderSelectionResult">
+        <result property="id"    column="id"    />
+        <result property="orderId"    column="order_id"    />
+        <result property="selectionId"    column="selection_id"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectLottery3dOrderVo">
+        select id, userId, stationId, periodId, totalBetCount, totalMultiple, totalAmount, status, winAmount, payTime, ticketTime, drawTime, createTime, updateTime, user_id from lottery_3d_order
+    </sql>
+
+    <select id="selectLottery3dOrderList" parameterType="Lottery3dOrder" resultMap="Lottery3dOrderResult">
+        <include refid="selectLottery3dOrderVo"/>
+        <where>  
+            <if test="userId != null "> and userId = #{userId}</if>
+            <if test="stationId != null "> and stationId = #{stationId}</if>
+            <if test="periodId != null "> and periodId = #{periodId}</if>
+            <if test="totalBetCount != null "> and totalBetCount = #{totalBetCount}</if>
+            <if test="totalMultiple != null "> and totalMultiple = #{totalMultiple}</if>
+            <if test="totalAmount != null "> and totalAmount = #{totalAmount}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="winAmount != null "> and winAmount = #{winAmount}</if>
+            <if test="payTime != null "> and payTime = #{payTime}</if>
+            <if test="ticketTime != null "> and ticketTime = #{ticketTime}</if>
+            <if test="drawTime != null "> and drawTime = #{drawTime}</if>
+            <if test="createTime != null "> and createTime = #{createTime}</if>
+            <if test="updateTime != null "> and updateTime = #{updateTime}</if>
+            <if test="userId != null "> and user_id = #{userId}</if>
+        </where>
+    </select>
+    
+    <select id="selectLottery3dOrderById" parameterType="String" resultMap="Lottery3dOrderLottery3dOrderSelectionResult">
+        select id, userId, stationId, periodId, totalBetCount, totalMultiple, totalAmount, status, winAmount, payTime, ticketTime, drawTime, createTime, updateTime, user_id
+        from lottery_3d_order
+        where id = #{id}
+    </select>
+
+    <select id="selectLottery3dOrderSelectionList" resultMap="Lottery3dOrderSelectionResult">
+        select id, order_id, selection_id, create_time
+        from lottery_3d_order_selection
+        where order_id = #{order_id}
+    </select>
+
+    <insert id="insertLottery3dOrder" parameterType="Lottery3dOrder">
+        insert into lottery_3d_order
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">userId,</if>
+            <if test="stationId != null">stationId,</if>
+            <if test="periodId != null">periodId,</if>
+            <if test="totalBetCount != null">totalBetCount,</if>
+            <if test="totalMultiple != null">totalMultiple,</if>
+            <if test="totalAmount != null">totalAmount,</if>
+            <if test="status != null">status,</if>
+            <if test="winAmount != null">winAmount,</if>
+            <if test="payTime != null">payTime,</if>
+            <if test="ticketTime != null">ticketTime,</if>
+            <if test="drawTime != null">drawTime,</if>
+            <if test="createTime != null">createTime,</if>
+            <if test="updateTime != null">updateTime,</if>
+            <if test="userId != null">user_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="stationId != null">#{stationId},</if>
+            <if test="periodId != null">#{periodId},</if>
+            <if test="totalBetCount != null">#{totalBetCount},</if>
+            <if test="totalMultiple != null">#{totalMultiple},</if>
+            <if test="totalAmount != null">#{totalAmount},</if>
+            <if test="status != null">#{status},</if>
+            <if test="winAmount != null">#{winAmount},</if>
+            <if test="payTime != null">#{payTime},</if>
+            <if test="ticketTime != null">#{ticketTime},</if>
+            <if test="drawTime != null">#{drawTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="userId != null">#{userId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLottery3dOrder" parameterType="Lottery3dOrder">
+        update lottery_3d_order
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">userId = #{userId},</if>
+            <if test="stationId != null">stationId = #{stationId},</if>
+            <if test="periodId != null">periodId = #{periodId},</if>
+            <if test="totalBetCount != null">totalBetCount = #{totalBetCount},</if>
+            <if test="totalMultiple != null">totalMultiple = #{totalMultiple},</if>
+            <if test="totalAmount != null">totalAmount = #{totalAmount},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="winAmount != null">winAmount = #{winAmount},</if>
+            <if test="payTime != null">payTime = #{payTime},</if>
+            <if test="ticketTime != null">ticketTime = #{ticketTime},</if>
+            <if test="drawTime != null">drawTime = #{drawTime},</if>
+            <if test="createTime != null">createTime = #{createTime},</if>
+            <if test="updateTime != null">updateTime = #{updateTime},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteLottery3dOrderById" parameterType="String">
+        delete from lottery_3d_order where id = #{id}
+    </delete>
+
+    <delete id="deleteLottery3dOrderByIds" parameterType="String">
+        delete from lottery_3d_order where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="deleteLottery3dOrderSelectionByOrderIds" parameterType="String">
+        delete from lottery_3d_order_selection where order_id in 
+        <foreach item="orderId" collection="array" open="(" separator="," close=")">
+            #{orderId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteLottery3dOrderSelectionByOrderId" parameterType="String">
+        delete from lottery_3d_order_selection where order_id = #{orderId}
+    </delete>
+
+    <insert id="batchLottery3dOrderSelection">
+        insert into lottery_3d_order_selection( id, order_id, selection_id, create_time) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.orderId}, #{item.selectionId}, #{item.createTime})
+        </foreach>
+    </insert>
+</mapper>

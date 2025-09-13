@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.ssq_win_rule.mapper.SsqWinRuleMapper">
+    
+    <resultMap type="SsqWinRule" id="SsqWinRuleResult">
+        <result property="id"    column="id"    />
+        <result property="level"    column="level"    />
+        <result property="redHitMin"    column="redHitMin"    />
+        <result property="redHitMax"    column="redHitMax"    />
+        <result property="blueHitMin"    column="blueHitMin"    />
+        <result property="blueHitMax"    column="blueHitMax"    />
+        <result property="isFixed"    column="isFixed"    />
+        <result property="fixedAmount"    column="fixedAmount"    />
+        <result property="createTime"    column="createTime"    />
+        <result property="updateTime"    column="updateTime"    />
+    </resultMap>
+
+    <sql id="selectSsqWinRuleVo">
+        select id, level, redHitMin, redHitMax, blueHitMin, blueHitMax, isFixed, fixedAmount, createTime, updateTime from ssq_win_rule
+    </sql>
+
+    <select id="selectSsqWinRuleList" parameterType="SsqWinRule" resultMap="SsqWinRuleResult">
+        <include refid="selectSsqWinRuleVo"/>
+        <where>  
+            <if test="level != null "> and level = #{level}</if>
+            <if test="redHitMin != null "> and redHitMin = #{redHitMin}</if>
+            <if test="redHitMax != null "> and redHitMax = #{redHitMax}</if>
+            <if test="blueHitMin != null "> and blueHitMin = #{blueHitMin}</if>
+            <if test="blueHitMax != null "> and blueHitMax = #{blueHitMax}</if>
+            <if test="isFixed != null "> and isFixed = #{isFixed}</if>
+            <if test="fixedAmount != null "> and fixedAmount = #{fixedAmount}</if>
+            <if test="createTime != null "> and createTime = #{createTime}</if>
+            <if test="updateTime != null "> and updateTime = #{updateTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectSsqWinRuleById" parameterType="Long" resultMap="SsqWinRuleResult">
+        <include refid="selectSsqWinRuleVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSsqWinRule" parameterType="SsqWinRule" useGeneratedKeys="true" keyProperty="id">
+        insert into ssq_win_rule
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="level != null">level,</if>
+            <if test="redHitMin != null">redHitMin,</if>
+            <if test="redHitMax != null">redHitMax,</if>
+            <if test="blueHitMin != null">blueHitMin,</if>
+            <if test="blueHitMax != null">blueHitMax,</if>
+            <if test="isFixed != null">isFixed,</if>
+            <if test="fixedAmount != null">fixedAmount,</if>
+            <if test="createTime != null">createTime,</if>
+            <if test="updateTime != null">updateTime,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="level != null">#{level},</if>
+            <if test="redHitMin != null">#{redHitMin},</if>
+            <if test="redHitMax != null">#{redHitMax},</if>
+            <if test="blueHitMin != null">#{blueHitMin},</if>
+            <if test="blueHitMax != null">#{blueHitMax},</if>
+            <if test="isFixed != null">#{isFixed},</if>
+            <if test="fixedAmount != null">#{fixedAmount},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSsqWinRule" parameterType="SsqWinRule">
+        update ssq_win_rule
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="level != null">level = #{level},</if>
+            <if test="redHitMin != null">redHitMin = #{redHitMin},</if>
+            <if test="redHitMax != null">redHitMax = #{redHitMax},</if>
+            <if test="blueHitMin != null">blueHitMin = #{blueHitMin},</if>
+            <if test="blueHitMax != null">blueHitMax = #{blueHitMax},</if>
+            <if test="isFixed != null">isFixed = #{isFixed},</if>
+            <if test="fixedAmount != null">fixedAmount = #{fixedAmount},</if>
+            <if test="createTime != null">createTime = #{createTime},</if>
+            <if test="updateTime != null">updateTime = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSsqWinRuleById" parameterType="Long">
+        delete from ssq_win_rule where id = #{id}
+    </delete>
+
+    <delete id="deleteSsqWinRuleByIds" parameterType="String">
+        delete from ssq_win_rule where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

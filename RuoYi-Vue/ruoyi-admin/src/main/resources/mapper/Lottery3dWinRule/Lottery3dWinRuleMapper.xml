@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.Lottery3dWinRule.mapper.Lottery3dWinRuleMapper">
+    
+    <resultMap type="Lottery3dWinRule" id="Lottery3dWinRuleResult">
+        <result property="id"    column="id"    />
+        <result property="betType"    column="betType"    />
+        <result property="hitCondition"    column="hitCondition"    />
+        <result property="hundredHit"    column="hundredHit"    />
+        <result property="tenHit"    column="tenHit"    />
+        <result property="unitHit"    column="unitHit"    />
+        <result property="isGroup"    column="isGroup"    />
+        <result property="fixedAmount"    column="fixedAmount"    />
+        <result property="createTime"    column="createTime"    />
+        <result property="updateTime"    column="updateTime"    />
+    </resultMap>
+
+    <sql id="selectLottery3dWinRuleVo">
+        select id, betType, hitCondition, hundredHit, tenHit, unitHit, isGroup, fixedAmount, createTime, updateTime from lottery_3d_win_rule
+    </sql>
+
+    <select id="selectLottery3dWinRuleList" parameterType="Lottery3dWinRule" resultMap="Lottery3dWinRuleResult">
+        <include refid="selectLottery3dWinRuleVo"/>
+        <where>  
+            <if test="betType != null  and betType != ''"> and betType = #{betType}</if>
+            <if test="hitCondition != null  and hitCondition != ''"> and hitCondition = #{hitCondition}</if>
+            <if test="hundredHit != null "> and hundredHit = #{hundredHit}</if>
+            <if test="tenHit != null "> and tenHit = #{tenHit}</if>
+            <if test="unitHit != null "> and unitHit = #{unitHit}</if>
+            <if test="isGroup != null "> and isGroup = #{isGroup}</if>
+            <if test="fixedAmount != null "> and fixedAmount = #{fixedAmount}</if>
+            <if test="createTime != null "> and createTime = #{createTime}</if>
+            <if test="updateTime != null "> and updateTime = #{updateTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectLottery3dWinRuleById" parameterType="Long" resultMap="Lottery3dWinRuleResult">
+        <include refid="selectLottery3dWinRuleVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertLottery3dWinRule" parameterType="Lottery3dWinRule" useGeneratedKeys="true" keyProperty="id">
+        insert into lottery_3d_win_rule
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="betType != null and betType != ''">betType,</if>
+            <if test="hitCondition != null and hitCondition != ''">hitCondition,</if>
+            <if test="hundredHit != null">hundredHit,</if>
+            <if test="tenHit != null">tenHit,</if>
+            <if test="unitHit != null">unitHit,</if>
+            <if test="isGroup != null">isGroup,</if>
+            <if test="fixedAmount != null">fixedAmount,</if>
+            <if test="createTime != null">createTime,</if>
+            <if test="updateTime != null">updateTime,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="betType != null and betType != ''">#{betType},</if>
+            <if test="hitCondition != null and hitCondition != ''">#{hitCondition},</if>
+            <if test="hundredHit != null">#{hundredHit},</if>
+            <if test="tenHit != null">#{tenHit},</if>
+            <if test="unitHit != null">#{unitHit},</if>
+            <if test="isGroup != null">#{isGroup},</if>
+            <if test="fixedAmount != null">#{fixedAmount},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLottery3dWinRule" parameterType="Lottery3dWinRule">
+        update lottery_3d_win_rule
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="betType != null and betType != ''">betType = #{betType},</if>
+            <if test="hitCondition != null and hitCondition != ''">hitCondition = #{hitCondition},</if>
+            <if test="hundredHit != null">hundredHit = #{hundredHit},</if>
+            <if test="tenHit != null">tenHit = #{tenHit},</if>
+            <if test="unitHit != null">unitHit = #{unitHit},</if>
+            <if test="isGroup != null">isGroup = #{isGroup},</if>
+            <if test="fixedAmount != null">fixedAmount = #{fixedAmount},</if>
+            <if test="createTime != null">createTime = #{createTime},</if>
+            <if test="updateTime != null">updateTime = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteLottery3dWinRuleById" parameterType="Long">
+        delete from lottery_3d_win_rule where id = #{id}
+    </delete>
+
+    <delete id="deleteLottery3dWinRuleByIds" parameterType="String">
+        delete from lottery_3d_win_rule where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.user.mapper.UserMapper">
+    
+    <resultMap type="User" id="UserResult">
+        <result property="id"    column="id"    />
+        <result property="username"    column="username"    />
+        <result property="phone"    column="phone"    />
+        <result property="password"    column="password"    />
+        <result property="balance"    column="balance"    />
+        <result property="totalBetAmount"    column="totalBetAmount"    />
+        <result property="totalWinAmount"    column="totalWinAmount"    />
+        <result property="status"    column="status"    />
+        <result property="createTime"    column="createTime"    />
+        <result property="updateTime"    column="updateTime"    />
+    </resultMap>
+
+    <resultMap id="UserLottery3dOrderResult" type="User" extends="UserResult">
+        <collection property="lottery3dOrderList" ofType="Lottery3dOrder" column="id" select="selectLottery3dOrderList" />
+    </resultMap>
+
+    <resultMap type="Lottery3dOrder" id="Lottery3dOrderResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="userId"    />
+        <result property="stationId"    column="stationId"    />
+        <result property="periodId"    column="periodId"    />
+        <result property="totalBetCount"    column="totalBetCount"    />
+        <result property="totalMultiple"    column="totalMultiple"    />
+        <result property="totalAmount"    column="totalAmount"    />
+        <result property="status"    column="status"    />
+        <result property="winAmount"    column="winAmount"    />
+        <result property="payTime"    column="payTime"    />
+        <result property="ticketTime"    column="ticketTime"    />
+        <result property="drawTime"    column="drawTime"    />
+        <result property="createTime"    column="createTime"    />
+        <result property="updateTime"    column="updateTime"    />
+        <result property="userId"    column="user_id"    />
+    </resultMap>
+
+    <sql id="selectUserVo">
+        select id, username, phone, password, balance, totalBetAmount, totalWinAmount, status, createTime, updateTime from user
+    </sql>
+
+    <select id="selectUserList" parameterType="User" resultMap="UserResult">
+        <include refid="selectUserVo"/>
+        <where>  
+            <if test="username != null  and username != ''"> and username like concat('%', #{username}, '%')</if>
+            <if test="phone != null  and phone != ''"> and phone = #{phone}</if>
+            <if test="password != null  and password != ''"> and password = #{password}</if>
+            <if test="balance != null "> and balance = #{balance}</if>
+            <if test="totalBetAmount != null "> and totalBetAmount = #{totalBetAmount}</if>
+            <if test="totalWinAmount != null "> and totalWinAmount = #{totalWinAmount}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="createTime != null "> and createTime = #{createTime}</if>
+            <if test="updateTime != null "> and updateTime = #{updateTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectUserById" parameterType="Long" resultMap="UserLottery3dOrderResult">
+        select id, username, phone, password, balance, totalBetAmount, totalWinAmount, status, createTime, updateTime
+        from user
+        where id = #{id}
+    </select>
+
+    <select id="selectLottery3dOrderList" resultMap="Lottery3dOrderResult">
+        select id, userId, stationId, periodId, totalBetCount, totalMultiple, totalAmount, status, winAmount, payTime, ticketTime, drawTime, createTime, updateTime, user_id
+        from lottery_3d_order
+        where userId = #{userId}
+    </select>
+
+    <insert id="insertUser" parameterType="User" useGeneratedKeys="true" keyProperty="id">
+        insert into user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="username != null and username != ''">username,</if>
+            <if test="phone != null and phone != ''">phone,</if>
+            <if test="password != null and password != ''">password,</if>
+            <if test="balance != null">balance,</if>
+            <if test="totalBetAmount != null">totalBetAmount,</if>
+            <if test="totalWinAmount != null">totalWinAmount,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">createTime,</if>
+            <if test="updateTime != null">updateTime,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="username != null and username != ''">#{username},</if>
+            <if test="phone != null and phone != ''">#{phone},</if>
+            <if test="password != null and password != ''">#{password},</if>
+            <if test="balance != null">#{balance},</if>
+            <if test="totalBetAmount != null">#{totalBetAmount},</if>
+            <if test="totalWinAmount != null">#{totalWinAmount},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUser" parameterType="User">
+        update user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="username != null and username != ''">username = #{username},</if>
+            <if test="phone != null and phone != ''">phone = #{phone},</if>
+            <if test="password != null and password != ''">password = #{password},</if>
+            <if test="balance != null">balance = #{balance},</if>
+            <if test="totalBetAmount != null">totalBetAmount = #{totalBetAmount},</if>
+            <if test="totalWinAmount != null">totalWinAmount = #{totalWinAmount},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createTime != null">createTime = #{createTime},</if>
+            <if test="updateTime != null">updateTime = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteUserById" parameterType="Long">
+        delete from user where id = #{id}
+    </delete>
+
+    <delete id="deleteUserByIds" parameterType="String">
+        delete from user where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="deleteLottery3dOrderByUserIds" parameterType="String">
+        delete from lottery_3d_order where userId in 
+        <foreach item="userId" collection="array" open="(" separator="," close=")">
+            #{userId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteLottery3dOrderByUserId" parameterType="Long">
+        delete from lottery_3d_order where userId = #{userId}
+    </delete>
+
+    <insert id="batchLottery3dOrder">
+        insert into lottery_3d_order( id, userId, stationId, periodId, totalBetCount, totalMultiple, totalAmount, status, winAmount, payTime, ticketTime, drawTime, createTime, updateTime, user_id) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.userId}, #{item.stationId}, #{item.periodId}, #{item.totalBetCount}, #{item.totalMultiple}, #{item.totalAmount}, #{item.status}, #{item.winAmount}, #{item.payTime}, #{item.ticketTime}, #{item.drawTime}, #{item.createTime}, #{item.updateTime}, #{item.userId})
+        </foreach>
+    </insert>
+</mapper>

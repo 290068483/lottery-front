@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.lottery3d.mapper.Lottery3dPeriodMapper">
+    
+    <resultMap type="Lottery3dPeriod" id="Lottery3dPeriodResult">
+        <result property="id"    column="id"    />
+        <result property="periodCode"    column="periodCode"    />
+        <result property="startSellTime"    column="startSellTime"    />
+        <result property="endSellTime"    column="endSellTime"    />
+        <result property="drawTime"    column="drawTime"    />
+        <result property="prizePool"    column="prizePool"    />
+        <result property="status"    column="status"    />
+        <result property="createTime"    column="createTime"    />
+        <result property="updateTime"    column="updateTime"    />
+    </resultMap>
+
+    <resultMap id="Lottery3dPeriodLottery3dSelectionResult" type="Lottery3dPeriod" extends="Lottery3dPeriodResult">
+        <collection property="lottery3dSelectionList" ofType="Lottery3dSelection" column="id" select="selectLottery3dSelectionList" />
+    </resultMap>
+
+    <resultMap type="Lottery3dSelection" id="Lottery3dSelectionResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="userId"    />
+        <result property="periodId"    column="periodId"    />
+        <result property="hundredDigit"    column="hundredDigit"    />
+        <result property="tenDigit"    column="tenDigit"    />
+        <result property="unitDigit"    column="unitDigit"    />
+        <result property="betType"    column="betType"    />
+        <result property="multiple"    column="multiple"    />
+        <result property="singleAmount"    column="singleAmount"    />
+        <result property="totalAmount"    column="totalAmount"    />
+        <result property="createTime"    column="createTime"    />
+        <result property="userId"    column="user_id"    />
+        <result property="periodId"    column="period_id"    />
+    </resultMap>
+
+    <sql id="selectLottery3dPeriodVo">
+        select id, periodCode, startSellTime, endSellTime, drawTime, prizePool, status, createTime, updateTime from lottery_3d_period
+    </sql>
+
+    <select id="selectLottery3dPeriodList" parameterType="Lottery3dPeriod" resultMap="Lottery3dPeriodResult">
+        <include refid="selectLottery3dPeriodVo"/>
+        <where>  
+            <if test="periodCode != null  and periodCode != ''"> and periodCode = #{periodCode}</if>
+            <if test="startSellTime != null "> and startSellTime = #{startSellTime}</if>
+            <if test="endSellTime != null "> and endSellTime = #{endSellTime}</if>
+            <if test="drawTime != null "> and drawTime = #{drawTime}</if>
+            <if test="prizePool != null "> and prizePool = #{prizePool}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="createTime != null "> and createTime = #{createTime}</if>
+            <if test="updateTime != null "> and updateTime = #{updateTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectLottery3dPeriodById" parameterType="Long" resultMap="Lottery3dPeriodLottery3dSelectionResult">
+        select id, periodCode, startSellTime, endSellTime, drawTime, prizePool, status, createTime, updateTime
+        from lottery_3d_period
+        where id = #{id}
+    </select>
+
+    <select id="selectLottery3dSelectionList" resultMap="Lottery3dSelectionResult">
+        select id, userId, periodId, hundredDigit, tenDigit, unitDigit, betType, multiple, singleAmount, totalAmount, createTime, user_id, period_id
+        from lottery_3d_selection
+        where periodId = #{periodId}
+    </select>
+
+    <insert id="insertLottery3dPeriod" parameterType="Lottery3dPeriod" useGeneratedKeys="true" keyProperty="id">
+        insert into lottery_3d_period
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="periodCode != null and periodCode != ''">periodCode,</if>
+            <if test="startSellTime != null">startSellTime,</if>
+            <if test="endSellTime != null">endSellTime,</if>
+            <if test="drawTime != null">drawTime,</if>
+            <if test="prizePool != null">prizePool,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">createTime,</if>
+            <if test="updateTime != null">updateTime,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="periodCode != null and periodCode != ''">#{periodCode},</if>
+            <if test="startSellTime != null">#{startSellTime},</if>
+            <if test="endSellTime != null">#{endSellTime},</if>
+            <if test="drawTime != null">#{drawTime},</if>
+            <if test="prizePool != null">#{prizePool},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLottery3dPeriod" parameterType="Lottery3dPeriod">
+        update lottery_3d_period
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="periodCode != null and periodCode != ''">periodCode = #{periodCode},</if>
+            <if test="startSellTime != null">startSellTime = #{startSellTime},</if>
+            <if test="endSellTime != null">endSellTime = #{endSellTime},</if>
+            <if test="drawTime != null">drawTime = #{drawTime},</if>
+            <if test="prizePool != null">prizePool = #{prizePool},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createTime != null">createTime = #{createTime},</if>
+            <if test="updateTime != null">updateTime = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteLottery3dPeriodById" parameterType="Long">
+        delete from lottery_3d_period where id = #{id}
+    </delete>
+
+    <delete id="deleteLottery3dPeriodByIds" parameterType="String">
+        delete from lottery_3d_period where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="deleteLottery3dSelectionByPeriodIds" parameterType="String">
+        delete from lottery_3d_selection where periodId in 
+        <foreach item="periodId" collection="array" open="(" separator="," close=")">
+            #{periodId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteLottery3dSelectionByPeriodId" parameterType="Long">
+        delete from lottery_3d_selection where periodId = #{periodId}
+    </delete>
+
+    <insert id="batchLottery3dSelection">
+        insert into lottery_3d_selection( id, userId, periodId, hundredDigit, tenDigit, unitDigit, betType, multiple, singleAmount, totalAmount, createTime, user_id, period_id) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.userId}, #{item.periodId}, #{item.hundredDigit}, #{item.tenDigit}, #{item.unitDigit}, #{item.betType}, #{item.multiple}, #{item.singleAmount}, #{item.totalAmount}, #{item.createTime}, #{item.userId}, #{item.periodId})
+        </foreach>
+    </insert>
+</mapper>

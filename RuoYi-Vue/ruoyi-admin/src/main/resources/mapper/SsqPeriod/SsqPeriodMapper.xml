@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.SsqPeriod.mapper.SsqPeriodMapper">
+    
+    <resultMap type="SsqPeriod" id="SsqPeriodResult">
+        <result property="id"    column="id"    />
+        <result property="periodCode"    column="periodCode"    />
+        <result property="startSellTime"    column="startSellTime"    />
+        <result property="endSellTime"    column="endSellTime"    />
+        <result property="drawTime"    column="drawTime"    />
+        <result property="redBalls"    column="redBalls"    />
+        <result property="blueBall"    column="blueBall"    />
+        <result property="prizePool"    column="prizePool"    />
+        <result property="status"    column="status"    />
+        <result property="createTime"    column="createTime"    />
+        <result property="updateTime"    column="updateTime"    />
+    </resultMap>
+
+    <resultMap id="SsqPeriodSsqWinRecordResult" type="SsqPeriod" extends="SsqPeriodResult">
+        <collection property="ssqWinRecordList" ofType="SsqWinRecord" column="id" select="selectSsqWinRecordList" />
+    </resultMap>
+
+    <resultMap type="SsqWinRecord" id="SsqWinRecordResult">
+        <result property="id"    column="id"    />
+        <result property="orderId"    column="orderId"    />
+        <result property="betId"    column="betId"    />
+        <result property="periodId"    column="periodId"    />
+        <result property="winLevel"    column="winLevel"    />
+        <result property="redHitCount"    column="redHitCount"    />
+        <result property="blueHitCount"    column="blueHitCount"    />
+        <result property="singleWinAmount"    column="singleWinAmount"    />
+        <result property="totalWinAmount"    column="totalWinAmount"    />
+        <result property="createTime"    column="createTime"    />
+        <result property="orderId"    column="order_id"    />
+        <result property="betId"    column="bet_id"    />
+        <result property="periodId"    column="period_id"    />
+    </resultMap>
+
+    <sql id="selectSsqPeriodVo">
+        select id, periodCode, startSellTime, endSellTime, drawTime, redBalls, blueBall, prizePool, status, createTime, updateTime from ssq_period
+    </sql>
+
+    <select id="selectSsqPeriodList" parameterType="SsqPeriod" resultMap="SsqPeriodResult">
+        <include refid="selectSsqPeriodVo"/>
+        <where>  
+            <if test="periodCode != null  and periodCode != ''"> and periodCode = #{periodCode}</if>
+            <if test="startSellTime != null "> and startSellTime = #{startSellTime}</if>
+            <if test="endSellTime != null "> and endSellTime = #{endSellTime}</if>
+            <if test="drawTime != null "> and drawTime = #{drawTime}</if>
+            <if test="redBalls != null  and redBalls != ''"> and redBalls = #{redBalls}</if>
+            <if test="blueBall != null  and blueBall != ''"> and blueBall = #{blueBall}</if>
+            <if test="prizePool != null "> and prizePool = #{prizePool}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="createTime != null "> and createTime = #{createTime}</if>
+            <if test="updateTime != null "> and updateTime = #{updateTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectSsqPeriodById" parameterType="Long" resultMap="SsqPeriodSsqWinRecordResult">
+        select id, periodCode, startSellTime, endSellTime, drawTime, redBalls, blueBall, prizePool, status, createTime, updateTime
+        from ssq_period
+        where id = #{id}
+    </select>
+
+    <select id="selectSsqWinRecordList" resultMap="SsqWinRecordResult">
+        select id, orderId, betId, periodId, winLevel, redHitCount, blueHitCount, singleWinAmount, totalWinAmount, createTime, order_id, bet_id, period_id
+        from ssq_win_record
+        where period_id = #{period_id}
+    </select>
+
+    <insert id="insertSsqPeriod" parameterType="SsqPeriod" useGeneratedKeys="true" keyProperty="id">
+        insert into ssq_period
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="periodCode != null and periodCode != ''">periodCode,</if>
+            <if test="startSellTime != null">startSellTime,</if>
+            <if test="endSellTime != null">endSellTime,</if>
+            <if test="drawTime != null">drawTime,</if>
+            <if test="redBalls != null">redBalls,</if>
+            <if test="blueBall != null">blueBall,</if>
+            <if test="prizePool != null">prizePool,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">createTime,</if>
+            <if test="updateTime != null">updateTime,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="periodCode != null and periodCode != ''">#{periodCode},</if>
+            <if test="startSellTime != null">#{startSellTime},</if>
+            <if test="endSellTime != null">#{endSellTime},</if>
+            <if test="drawTime != null">#{drawTime},</if>
+            <if test="redBalls != null">#{redBalls},</if>
+            <if test="blueBall != null">#{blueBall},</if>
+            <if test="prizePool != null">#{prizePool},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSsqPeriod" parameterType="SsqPeriod">
+        update ssq_period
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="periodCode != null and periodCode != ''">periodCode = #{periodCode},</if>
+            <if test="startSellTime != null">startSellTime = #{startSellTime},</if>
+            <if test="endSellTime != null">endSellTime = #{endSellTime},</if>
+            <if test="drawTime != null">drawTime = #{drawTime},</if>
+            <if test="redBalls != null">redBalls = #{redBalls},</if>
+            <if test="blueBall != null">blueBall = #{blueBall},</if>
+            <if test="prizePool != null">prizePool = #{prizePool},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createTime != null">createTime = #{createTime},</if>
+            <if test="updateTime != null">updateTime = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSsqPeriodById" parameterType="Long">
+        delete from ssq_period where id = #{id}
+    </delete>
+
+    <delete id="deleteSsqPeriodByIds" parameterType="String">
+        delete from ssq_period where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="deleteSsqWinRecordByPeriodIds" parameterType="String">
+        delete from ssq_win_record where period_id in 
+        <foreach item="periodId" collection="array" open="(" separator="," close=")">
+            #{periodId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteSsqWinRecordByPeriodId" parameterType="Long">
+        delete from ssq_win_record where period_id = #{periodId}
+    </delete>
+
+    <insert id="batchSsqWinRecord">
+        insert into ssq_win_record( id, orderId, betId, periodId, winLevel, redHitCount, blueHitCount, singleWinAmount, totalWinAmount, createTime, order_id, bet_id, period_id) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.orderId}, #{item.betId}, #{item.periodId}, #{item.winLevel}, #{item.redHitCount}, #{item.blueHitCount}, #{item.singleWinAmount}, #{item.totalWinAmount}, #{item.createTime}, #{item.orderId}, #{item.betId}, #{item.periodId})
+        </foreach>
+    </insert>
+</mapper>

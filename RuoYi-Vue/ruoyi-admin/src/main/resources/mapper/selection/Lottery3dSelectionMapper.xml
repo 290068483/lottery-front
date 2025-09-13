@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.selection.mapper.Lottery3dSelectionMapper">
+    
+    <resultMap type="Lottery3dSelection" id="Lottery3dSelectionResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="userId"    />
+        <result property="periodId"    column="periodId"    />
+        <result property="hundredDigit"    column="hundredDigit"    />
+        <result property="tenDigit"    column="tenDigit"    />
+        <result property="unitDigit"    column="unitDigit"    />
+        <result property="betType"    column="betType"    />
+        <result property="multiple"    column="multiple"    />
+        <result property="singleAmount"    column="singleAmount"    />
+        <result property="totalAmount"    column="totalAmount"    />
+        <result property="createTime"    column="createTime"    />
+        <result property="userId"    column="user_id"    />
+        <result property="periodId"    column="period_id"    />
+    </resultMap>
+
+    <resultMap id="Lottery3dSelectionLottery3dOrderSelectionResult" type="Lottery3dSelection" extends="Lottery3dSelectionResult">
+        <collection property="lottery3dOrderSelectionList" ofType="Lottery3dOrderSelection" column="id" select="selectLottery3dOrderSelectionList" />
+    </resultMap>
+
+    <resultMap type="Lottery3dOrderSelection" id="Lottery3dOrderSelectionResult">
+        <result property="id"    column="id"    />
+        <result property="orderId"    column="order_id"    />
+        <result property="selectionId"    column="selection_id"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectLottery3dSelectionVo">
+        select id, userId, periodId, hundredDigit, tenDigit, unitDigit, betType, multiple, singleAmount, totalAmount, createTime, user_id, period_id from lottery_3d_selection
+    </sql>
+
+    <select id="selectLottery3dSelectionList" parameterType="Lottery3dSelection" resultMap="Lottery3dSelectionResult">
+        <include refid="selectLottery3dSelectionVo"/>
+        <where>  
+            <if test="userId != null "> and userId = #{userId}</if>
+            <if test="periodId != null "> and periodId = #{periodId}</if>
+            <if test="hundredDigit != null  and hundredDigit != ''"> and hundredDigit = #{hundredDigit}</if>
+            <if test="tenDigit != null  and tenDigit != ''"> and tenDigit = #{tenDigit}</if>
+            <if test="unitDigit != null  and unitDigit != ''"> and unitDigit = #{unitDigit}</if>
+            <if test="betType != null  and betType != ''"> and betType = #{betType}</if>
+            <if test="multiple != null "> and multiple = #{multiple}</if>
+            <if test="singleAmount != null "> and singleAmount = #{singleAmount}</if>
+            <if test="totalAmount != null "> and totalAmount = #{totalAmount}</if>
+            <if test="createTime != null "> and createTime = #{createTime}</if>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="periodId != null "> and period_id = #{periodId}</if>
+        </where>
+    </select>
+    
+    <select id="selectLottery3dSelectionById" parameterType="Long" resultMap="Lottery3dSelectionLottery3dOrderSelectionResult">
+        select id, userId, periodId, hundredDigit, tenDigit, unitDigit, betType, multiple, singleAmount, totalAmount, createTime, user_id, period_id
+        from lottery_3d_selection
+        where id = #{id}
+    </select>
+
+    <select id="selectLottery3dOrderSelectionList" resultMap="Lottery3dOrderSelectionResult">
+        select id, order_id, selection_id, create_time
+        from lottery_3d_order_selection
+        where selection_id = #{selection_id}
+    </select>
+
+    <insert id="insertLottery3dSelection" parameterType="Lottery3dSelection" useGeneratedKeys="true" keyProperty="id">
+        insert into lottery_3d_selection
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">userId,</if>
+            <if test="periodId != null">periodId,</if>
+            <if test="hundredDigit != null and hundredDigit != ''">hundredDigit,</if>
+            <if test="tenDigit != null and tenDigit != ''">tenDigit,</if>
+            <if test="unitDigit != null and unitDigit != ''">unitDigit,</if>
+            <if test="betType != null and betType != ''">betType,</if>
+            <if test="multiple != null">multiple,</if>
+            <if test="singleAmount != null">singleAmount,</if>
+            <if test="totalAmount != null">totalAmount,</if>
+            <if test="createTime != null">createTime,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="periodId != null">period_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="periodId != null">#{periodId},</if>
+            <if test="hundredDigit != null and hundredDigit != ''">#{hundredDigit},</if>
+            <if test="tenDigit != null and tenDigit != ''">#{tenDigit},</if>
+            <if test="unitDigit != null and unitDigit != ''">#{unitDigit},</if>
+            <if test="betType != null and betType != ''">#{betType},</if>
+            <if test="multiple != null">#{multiple},</if>
+            <if test="singleAmount != null">#{singleAmount},</if>
+            <if test="totalAmount != null">#{totalAmount},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="periodId != null">#{periodId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLottery3dSelection" parameterType="Lottery3dSelection">
+        update lottery_3d_selection
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">userId = #{userId},</if>
+            <if test="periodId != null">periodId = #{periodId},</if>
+            <if test="hundredDigit != null and hundredDigit != ''">hundredDigit = #{hundredDigit},</if>
+            <if test="tenDigit != null and tenDigit != ''">tenDigit = #{tenDigit},</if>
+            <if test="unitDigit != null and unitDigit != ''">unitDigit = #{unitDigit},</if>
+            <if test="betType != null and betType != ''">betType = #{betType},</if>
+            <if test="multiple != null">multiple = #{multiple},</if>
+            <if test="singleAmount != null">singleAmount = #{singleAmount},</if>
+            <if test="totalAmount != null">totalAmount = #{totalAmount},</if>
+            <if test="createTime != null">createTime = #{createTime},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="periodId != null">period_id = #{periodId},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteLottery3dSelectionById" parameterType="Long">
+        delete from lottery_3d_selection where id = #{id}
+    </delete>
+
+    <delete id="deleteLottery3dSelectionByIds" parameterType="String">
+        delete from lottery_3d_selection where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="deleteLottery3dOrderSelectionBySelectionIds" parameterType="String">
+        delete from lottery_3d_order_selection where selection_id in 
+        <foreach item="selectionId" collection="array" open="(" separator="," close=")">
+            #{selectionId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteLottery3dOrderSelectionBySelectionId" parameterType="Long">
+        delete from lottery_3d_order_selection where selection_id = #{selectionId}
+    </delete>
+
+    <insert id="batchLottery3dOrderSelection">
+        insert into lottery_3d_order_selection( id, order_id, selection_id, create_time) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.orderId}, #{item.selectionId}, #{item.createTime})
+        </foreach>
+    </insert>
+</mapper>

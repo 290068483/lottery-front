@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.DltWinRule.mapper.DltWinRuleMapper">
+    
+    <resultMap type="DltWinRule" id="DltWinRuleResult">
+        <result property="id"    column="id"    />
+        <result property="level"    column="level"    />
+        <result property="redHitMin"    column="redHitMin"    />
+        <result property="redHitMax"    column="redHitMax"    />
+        <result property="blueHitMin"    column="blueHitMin"    />
+        <result property="blueHitMax"    column="blueHitMax"    />
+        <result property="isFixed"    column="isFixed"    />
+        <result property="fixedAmount"    column="fixedAmount"    />
+        <result property="createTime"    column="createTime"    />
+        <result property="updateTime"    column="updateTime"    />
+    </resultMap>
+
+    <sql id="selectDltWinRuleVo">
+        select id, level, redHitMin, redHitMax, blueHitMin, blueHitMax, isFixed, fixedAmount, createTime, updateTime from dlt_win_rule
+    </sql>
+
+    <select id="selectDltWinRuleList" parameterType="DltWinRule" resultMap="DltWinRuleResult">
+        <include refid="selectDltWinRuleVo"/>
+        <where>  
+            <if test="level != null "> and level = #{level}</if>
+            <if test="redHitMin != null "> and redHitMin = #{redHitMin}</if>
+            <if test="redHitMax != null "> and redHitMax = #{redHitMax}</if>
+            <if test="blueHitMin != null "> and blueHitMin = #{blueHitMin}</if>
+            <if test="blueHitMax != null "> and blueHitMax = #{blueHitMax}</if>
+            <if test="isFixed != null "> and isFixed = #{isFixed}</if>
+            <if test="fixedAmount != null "> and fixedAmount = #{fixedAmount}</if>
+            <if test="createTime != null "> and createTime = #{createTime}</if>
+            <if test="updateTime != null "> and updateTime = #{updateTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectDltWinRuleById" parameterType="Long" resultMap="DltWinRuleResult">
+        <include refid="selectDltWinRuleVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertDltWinRule" parameterType="DltWinRule" useGeneratedKeys="true" keyProperty="id">
+        insert into dlt_win_rule
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="level != null">level,</if>
+            <if test="redHitMin != null">redHitMin,</if>
+            <if test="redHitMax != null">redHitMax,</if>
+            <if test="blueHitMin != null">blueHitMin,</if>
+            <if test="blueHitMax != null">blueHitMax,</if>
+            <if test="isFixed != null">isFixed,</if>
+            <if test="fixedAmount != null">fixedAmount,</if>
+            <if test="createTime != null">createTime,</if>
+            <if test="updateTime != null">updateTime,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="level != null">#{level},</if>
+            <if test="redHitMin != null">#{redHitMin},</if>
+            <if test="redHitMax != null">#{redHitMax},</if>
+            <if test="blueHitMin != null">#{blueHitMin},</if>
+            <if test="blueHitMax != null">#{blueHitMax},</if>
+            <if test="isFixed != null">#{isFixed},</if>
+            <if test="fixedAmount != null">#{fixedAmount},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDltWinRule" parameterType="DltWinRule">
+        update dlt_win_rule
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="level != null">level = #{level},</if>
+            <if test="redHitMin != null">redHitMin = #{redHitMin},</if>
+            <if test="redHitMax != null">redHitMax = #{redHitMax},</if>
+            <if test="blueHitMin != null">blueHitMin = #{blueHitMin},</if>
+            <if test="blueHitMax != null">blueHitMax = #{blueHitMax},</if>
+            <if test="isFixed != null">isFixed = #{isFixed},</if>
+            <if test="fixedAmount != null">fixedAmount = #{fixedAmount},</if>
+            <if test="createTime != null">createTime = #{createTime},</if>
+            <if test="updateTime != null">updateTime = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDltWinRuleById" parameterType="Long">
+        delete from dlt_win_rule where id = #{id}
+    </delete>
+
+    <delete id="deleteDltWinRuleByIds" parameterType="String">
+        delete from dlt_win_rule where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
